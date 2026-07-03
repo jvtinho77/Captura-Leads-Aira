@@ -7,6 +7,7 @@ import HudFrame from "../HudFrame";
 import TerminalBar from "../TerminalBar";
 import { maskWhatsapp, isValidNome, isValidWhatsapp } from "../../lib/validation";
 import { salvarLeadNoCRM } from "../../lib/crm";
+import { getUtmParams } from "../../lib/utm";
 
 export default function Step1Captura({ onSubmit }) {
   const [nome, setNome] = useState("");
@@ -29,7 +30,7 @@ export default function Step1Captura({ onSubmit }) {
     if (Object.keys(nextErrors).length > 0) return;
 
     setLoading(true);
-    const dados = { nome: nome.trim(), whatsapp };
+    const dados = { nome: nome.trim(), whatsapp, ...getUtmParams() };
     const { id } = await salvarLeadNoCRM(dados);
     setLoading(false);
 
